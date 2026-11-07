@@ -10,13 +10,11 @@ publishedAt: 2026-07-05
 heroImage: ../assets/hero-images/rest-state-transitions.png
 ---
 
-A fee request sits in your queue. Your manager opens it, clicks approve, and a few seconds later
-the record shows `APPROVED`.
+A fee request sits in your queue. Your manager opens it, clicks approve, and a few seconds later the record shows `APPROVED`.
 
 Behind that click, somewhere, an API endpoint did something.
 
-The interesting question is **what that endpoint looks like** — because workflow-driven systems
-tend to answer it the same wrong way every time.
+The interesting question is **what that endpoint looks like** — because workflow-driven systems tend to answer it the same wrong way every time.
 
 ## The Two Ways to Model a Transition
 
@@ -53,8 +51,7 @@ It updates the existing one.
 
 ## PATCH, Not POST
 
-When a client changes only part of a resource — such as its status — the correct HTTP method is
-`PATCH`.
+When a client changes only part of a resource — such as its status — the correct HTTP method is `PATCH`.
 
 `PATCH` communicates intent clearly:
 
@@ -148,18 +145,14 @@ No new URLs.
 
 No client changes.
 
-The domain simply decides which transitions are valid — and that's exactly where those rules
-belong.
+The domain simply decides which transitions are valid — and that's exactly where those rules belong.
 
 ## Summary
 
-State transitions are a natural fit for REST when they are modeled as **updates to existing
-resources**.
+State transitions are a natural fit for REST when they are modeled as **updates to existing resources**.
 
 Use `PATCH` with explicit state fields, and let the domain enforce the rules.
 
-That keeps APIs resource-oriented, prevents endpoint proliferation, and centralizes business
-logic where it can actually be tested.
+That keeps APIs resource-oriented, prevents endpoint proliferation, and centralizes business logic where it can actually be tested.
 
-The fee approval scenario demonstrates the pattern, but the approach applies to any
-workflow-driven RESTful system.
+The fee approval scenario demonstrates the pattern, but the approach applies to any workflow-driven RESTful system.

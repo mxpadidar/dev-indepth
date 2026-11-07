@@ -26,8 +26,7 @@ That rule is useful at first, but it breaks down quickly.
 
 Event handlers often do change state.
 
-A CQRS projection updates a read model. A fulfillment service may create a shipment after receiving
-`PaymentReceived`. A cache handler may update stored data.
+A CQRS projection updates a read model. A fulfillment service may create a shipment after receiving `PaymentReceived`. A cache handler may update stored data.
 
 So the better question is:
 
@@ -71,8 +70,7 @@ An event says:
 
 > "This happened."
 
-A consumer might fail to process that event. It might retry it, ignore it, or move it to a
-dead-letter queue.
+A consumer might fail to process that event. It might retry it, ignore it, or move it to a dead-letter queue.
 
 But it does not get to retroactively reject the fact that the producer already declared.
 
@@ -82,8 +80,7 @@ That difference matters when deciding where business state should change.
 
 Suppose we're creating an order.
 
-The command handler receives the request, validates it, decides whether the operation is allowed,
-and changes the order state.
+The command handler receives the request, validates it, decides whether the operation is allowed, and changes the order state.
 
 ```python
 async def handle_create_order(command):
@@ -142,8 +139,7 @@ async def handle_order_created(event) -> None:
 
 At first glance, this may look nicely decoupled.
 
-But if `review` is part of the order creation rule, we've split one business decision across two
-different places.
+But if `review` is part of the order creation rule, we've split one business decision across two different places.
 
 The order is first created.
 
@@ -195,8 +191,7 @@ That handler is clearly changing business state.
 
 And that's fine.
 
-The important difference is that it is changing **fulfillment state**, which belongs to the
-fulfillment service.
+The important difference is that it is changing **fulfillment state**, which belongs to the fulfillment service.
 
 It is not secretly finishing the payment operation.
 
@@ -222,8 +217,7 @@ They just shouldn't hide ownership of the original business decision.
 
 ## CQRS Read Models Are Another Clear Example
 
-CQRS makes this distinction especially visible because it separates the write side from the read
-side.
+CQRS makes this distinction especially visible because it separates the write side from the read side.
 
 ```text
 Write Model → optimized for commands
@@ -327,8 +321,7 @@ Payment recorded       ✅
 Order marked as paid   ❌
 ```
 
-If both changes belong to the same consistency boundary and the operation is only valid when both
-happen together, splitting them across asynchronous handlers is suspicious.
+If both changes belong to the same consistency boundary and the operation is only valid when both happen together, splitting them across asynchronous handlers is suspicious.
 
 But if payment and order belong to separate services, temporary inconsistency may be intentional.
 
@@ -374,8 +367,7 @@ Processing the same update twice produces the same final result.
 
 External side effects can be harder.
 
-If an email provider or payment API supports idempotency keys, using the event ID as that key can
-help avoid duplicate operations.
+If an email provider or payment API supports idempotency keys, using the event ID as that key can help avoid duplicate operations.
 
 The important point is simple:
 
@@ -385,8 +377,7 @@ The important point is simple:
 
 Event Sourcing changes the role of events.
 
-In a typical event-driven application, the current database state is authoritative and events
-describe what happened.
+In a typical event-driven application, the current database state is authoritative and events describe what happened.
 
 In an Event-Sourced system, the events themselves are persisted as the source of truth.
 
@@ -408,8 +399,7 @@ So the question of "whether events should change state" has a different answer t
 
 Events are part of how the state is represented in the first place.
 
-That's why it's useful not to mix ordinary event-driven architecture with Event Sourcing when
-reasoning about this problem.
+That's why it's useful not to mix ordinary event-driven architecture with Event Sourcing when reasoning about this problem.
 
 ## A Practical Rule
 
@@ -441,22 +431,19 @@ Then ask three questions:
 
 > **If this handler fails temporarily, can the system recover safely?**
 
-Those questions are more useful than deciding based only on whether a function is called a
-"command handler" or an "event handler."
+Those questions are more useful than deciding based only on whether a function is called a "command handler" or an "event handler."
 
 ## Conclusion
 
 Events are not limited to notifications.
 
-They can update projections, trigger workflows, and cause other parts of the system to change their
-own state.
+They can update projections, trigger workflows, and cause other parts of the system to change their own state.
 
 The important boundary is ownership.
 
 A command should usually complete the business decision it owns before announcing the result.
 
-An event handler should react to that completed fact, not secretly finish the operation that was
-supposed to have already succeeded.
+An event handler should react to that completed fact, not secretly finish the operation that was supposed to have already succeeded.
 
 So when you're deciding where a state change belongs, don't ask:
 
@@ -464,7 +451,6 @@ So when you're deciding where a state change belongs, don't ask:
 
 Ask:
 
-> **"Is this handler reacting to a completed fact, or is it finishing a decision that belongs
-> somewhere else?"**
+> **"Is this handler reacting to a completed fact, or is it finishing a decision that belongs somewhere else?"**
 
 That distinction keeps event-driven systems much easier to reason about.

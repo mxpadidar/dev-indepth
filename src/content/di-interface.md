@@ -10,8 +10,7 @@ publishedAt: 2026-08-23
 heroImage: ../assets/hero-images/di-interface.png
 ---
 
-Dependency Injection sounds like something you need a framework, an architecture book,
-and three years of enterprise Java to understand.
+Dependency Injection sounds like something you need a framework, an architecture book, and three years of enterprise Java to understand.
 
 _You don’t._
 
@@ -28,20 +27,17 @@ def connect_to_db():
     db_url = os.getenv("DATABASE_URL")
 ```
 
-Instead of deciding what database to use inside the function, you let the environment provide it.
-Production can point to one database, while your laptop points to `localhost`.
+Instead of deciding what database to use inside the function, you let the environment provide it. Production can point to one database, while your laptop points to `localhost`.
 
 The important idea isn't the `.env` file itself. It's this:
 
 **Don't hardcode what you can provide from the outside.**
 
-> With `.env` files, we apply that rule to **data**.
-> Dependency Injection applies the same rule to **objects**.
+> With `.env` files, we apply that rule to **data**. Dependency Injection applies the same rule to **objects**.
 
 ## We Don’t Hardcode Data, So Why Hardcode Dependencies?
 
-With `.env` files, we learned not to hardcode values. But when we work with objects and services,
-we often do exactly that.
+With `.env` files, we learned not to hardcode values. But when we work with objects and services, we often do exactly that.
 
 Suppose we're building an order service that sends a notification after an order is placed:
 
@@ -65,14 +61,11 @@ The problem is this line:
 notifier = EmailNotifier()
 ```
 
-`OrderService` has hardcoded **how notifications must be delivered**.
-It can't use anything other than email.
+`OrderService` has hardcoded **how notifications must be delivered**. It can't use anything other than email.
 
 That's the object equivalent of hardcoding your database URL.
 
-Want to send an SMS instead? Change the class.
-Want to use push notifications? Change the class.
-Want to use a fake notifier in tests? Change the class.
+Want to send an SMS instead? Change the class. Want to use push notifications? Change the class. Want to use a fake notifier in tests? Change the class.
 
 The dependency isn't configurable from the outside. It's trapped inside `OrderService`.
 
@@ -92,8 +85,7 @@ notifier = EmailNotifier()
 
 That means `EmailNotifier` is a **dependency** of `OrderService`.
 
-Dependencies can be things like databases, API clients, email services, loggers, payment gateways,
-or other classes.
+Dependencies can be things like databases, API clients, email services, loggers, payment gateways, or other classes.
 
 The important question is: **who decides which dependency gets used?**
 
@@ -140,8 +132,7 @@ It only knows that it has something capable of sending them.
 
 A nice way to think about it is:
 
-> `OrderService` decides **when** a notification should be sent.
-> It shouldn't decide **how** that notification is delivered.
+> `OrderService` decides **when** a notification should be sent. It shouldn't decide **how** that notification is delivered.
 
 ## Interfaces Make DI Even Better
 
@@ -166,8 +157,7 @@ class OrderService:
         self.notifier = notifier
 ```
 
-Anything that provides `send()` can be injected—email, SMS, push notifications, or a fake
-implementation for tests.
+Anything that provides `send()` can be injected—email, SMS, push notifications, or a fake implementation for tests.
 
 The interface doesn't create Dependency Injection. **It just makes the dependency explicit and easier to swap.**
 
@@ -225,12 +215,9 @@ Same `OrderService`. Different dependency. **The class itself never changes.**
 
 And this gives us more than easier testing:
 
-1. **Fast, isolated tests:** Replace databases, APIs, notification services, or anything else that
-   would make your tests slow or unreliable.
-2. **Easier changes:** Switching from email to SMS or push notifications doesn't require rewriting
-   `OrderService`. Implement the same contract and inject the new dependency.
-3. **Better tooling:** With a `Protocol`, your IDE and type checker know exactly what kind of
-   object `OrderService` expects.
+1. **Fast, isolated tests:** Replace databases, APIs, notification services, or anything else that would make your tests slow or unreliable.
+2. **Easier changes:** Switching from email to SMS or push notifications doesn't require rewriting `OrderService`. Implement the same contract and inject the new dependency.
+3. **Better tooling:** With a `Protocol`, your IDE and type checker know exactly what kind of object `OrderService` expects.
 
 That's the core idea behind Dependency Injection:
 

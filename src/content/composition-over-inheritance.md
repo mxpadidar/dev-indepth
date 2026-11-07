@@ -12,15 +12,13 @@ heroImage: ../assets/hero-images/composition-over-inheritance.png
 
 Inheritance usually looks best on the day you write it.
 
-You find some shared behavior, move it into a base class, add a few subclasses, and everything
-feels beautifully organized.
+You find some shared behavior, move it into a base class, add a few subclasses, and everything feels beautifully organized.
 
 Then one requirement arrives that doesn't quite fit.
 
 That's when subclasses stop extending their parent and start **correcting it**.
 
-Let's follow one seemingly reasonable hierarchy until that happens — and see why composition
-handles the change better.
+Let's follow one seemingly reasonable hierarchy until that happens — and see why composition handles the change better.
 
 ## At First, Inheritance Looks Perfect
 
@@ -90,8 +88,7 @@ A year later, the company starts selling E-books.
 
 The team creates a `DigitalOrder` because they want to reuse the invoice generation logic.
 
-But digital products have no shipping weight. They aren't packed into boxes, and they aren't
-delivered by truck.
+But digital products have no shipping weight. They aren't packed into boxes, and they aren't delivered by truck.
 
 If we reuse the parent's workflow unchanged, we get something like:
 
@@ -120,8 +117,7 @@ class DigitalOrder(OrderProcessor):
 
 The developer only wanted to reuse **one piece of behavior**: `generate_invoice()`.
 
-Instead, they inherited shipping logic, a physical-product workflow, and assumptions that didn't
-apply.
+Instead, they inherited shipping logic, a physical-product workflow, and assumptions that didn't apply.
 
 To make the subclass work, they had to:
 
@@ -131,14 +127,11 @@ To make the subclass work, they had to:
 
 **At that point, the child class is no longer extending the parent. It is correcting it.**
 
-And once subclasses have to undo inherited behavior, the abstraction is working against the domain
-instead of modeling it.
+And once subclasses have to undo inherited behavior, the abstraction is working against the domain instead of modeling it.
 
 This is also closely related to the **Liskov Substitution Principle**.
 
-`DigitalOrder` isn't really substitutable for the kind of `OrderProcessor` described by the base
-class. The parent describes a workflow where shipping weight is meaningful, while the child has to
-remove that behavior entirely.
+`DigitalOrder` isn't really substitutable for the kind of `OrderProcessor` described by the base class. The parent describes a workflow where shipping weight is meaningful, while the child has to remove that behavior entirely.
 
 The problem isn't the implementation of `DigitalOrder`.
 
@@ -148,8 +141,7 @@ The inheritance relationship itself is questionable.
 
 The problem isn't inheritance itself.
 
-The problem is that our base class bundled several independent behaviors together and required
-every subtype to accept the entire package.
+The problem is that our base class bundled several independent behaviors together and required every subtype to accept the entire package.
 
 Composition asks a different question.
 
@@ -262,8 +254,7 @@ ExpiringProtectedDigitalOrder
 
 The problem isn't merely that we have more classes.
 
-The deeper problem is that **independent features are becoming encoded into inheritance
-relationships**.
+The deeper problem is that **independent features are becoming encoded into inheritance relationships**.
 
 Express delivery and insurance are separate decisions.
 
@@ -275,8 +266,7 @@ As those independent dimensions multiply, the hierarchy gets harder to reason ab
 
 Composition lets those behaviors remain independent and be combined where needed.
 
-For example, instead of putting every physical-delivery variation into a different `Order`
-subclass, we can compose delivery behavior from smaller components.
+For example, instead of putting every physical-delivery variation into a different `Order` subclass, we can compose delivery behavior from smaller components.
 
 The exact implementation depends on the system, but the design direction changes:
 
@@ -308,8 +298,7 @@ The number of components can still grow.
 
 Composition doesn't make complexity disappear.
 
-What it does is keep independent behaviors independent, so adding a new combination doesn't
-necessarily require adding another branch to a class hierarchy.
+What it does is keep independent behaviors independent, so adding a new combination doesn't necessarily require adding another branch to a class hierarchy.
 
 It also keeps responsibilities easier to reason about:
 
@@ -319,21 +308,17 @@ It also keeps responsibilities easier to reason about:
 - Express shipping can own express-specific rules.
 - Insurance can own insurance-specific rules.
 
-Instead of tracing a chain of parent classes and overridden methods, you can look directly at the
-component responsible for the behavior.
+Instead of tracing a chain of parent classes and overridden methods, you can look directly at the component responsible for the behavior.
 
 ## So Is Inheritance Bad?
 
 No.
 
-Inheritance works well when the subtype genuinely preserves the meaning and expectations of its
-parent.
+Inheritance works well when the subtype genuinely preserves the meaning and expectations of its parent.
 
-If every method on the parent makes sense for every child, and subclasses specialize behavior
-rather than remove or contradict it, inheritance may be exactly the right tool.
+If every method on the parent makes sense for every child, and subclasses specialize behavior rather than remove or contradict it, inheritance may be exactly the right tool.
 
-For example, if every delivery mechanism genuinely followed the same contract and only differed
-in implementation, inheritance could still be a reasonable choice.
+For example, if every delivery mechanism genuinely followed the same contract and only differed in implementation, inheritance could still be a reasonable choice.
 
 The warning signs appear when child classes start:
 
@@ -350,11 +335,9 @@ if isinstance(order, DigitalOrder):
     ...
 ```
 
-A type check isn't automatically wrong, but repeated checks like this can indicate that the
-abstraction is leaking.
+A type check isn't automatically wrong, but repeated checks like this can indicate that the abstraction is leaking.
 
-When these patterns appear, ask whether you're modeling a real **is-a** relationship — or merely
-trying to reuse a few behaviors.
+When these patterns appear, ask whether you're modeling a real **is-a** relationship — or merely trying to reuse a few behaviors.
 
 Code reuse alone is usually not a strong enough reason to create an inheritance hierarchy.
 
@@ -368,8 +351,7 @@ Composition organizes behavior around capabilities:
 
 > **What does this object need to do?**
 
-Our `DigitalOrder` didn't need to become a special kind of physical-order processor just to reuse
-invoice generation.
+Our `DigitalOrder` didn't need to become a special kind of physical-order processor just to reuse invoice generation.
 
 It needed two capabilities:
 
@@ -378,8 +360,7 @@ It needed two capabilities:
 
 That's the signal to watch for.
 
-When subclasses start disabling methods, returning fake values, or rewriting inherited workflows,
-don't immediately add another override.
+When subclasses start disabling methods, returning fake values, or rewriting inherited workflows, don't immediately add another override.
 
 Ask a more fundamental question:
 

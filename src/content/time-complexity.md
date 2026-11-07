@@ -14,19 +14,13 @@ Your API responds in 2 seconds with a thousand users, and in 30 seconds with ten
 
 That's not a hardware problem. It's a time-complexity problem.
 
-**Time complexity** describes how an algorithm's running time grows relative to the input size
-(`n`). Rather than measuring exact execution time, it focuses on growth patterns as inputs
-become larger.
+**Time complexity** describes how an algorithm's running time grows relative to the input size (`n`). Rather than measuring exact execution time, it focuses on growth patterns as inputs become larger.
 
-In practice, we usually care about the **worst-case scenario** — the slowest the algorithm can
-be for a given input size. It tells us the maximum running time to expect, and whether the
-algorithm stays practical under difficult inputs.
+In practice, we usually care about the **worst-case scenario** — the slowest the algorithm can be for a given input size. It tells us the maximum running time to expect, and whether the algorithm stays practical under difficult inputs.
 
 To express that growth, we use **Big O notation**.
 
-Big O keeps only the fastest-growing part of an algorithm's cost and ignores fixed overhead and
-slower-growing work. That makes it possible to compare algorithms independently of hardware or
-implementation details.
+Big O keeps only the fastest-growing part of an algorithm's cost and ignores fixed overhead and slower-growing work. That makes it possible to compare algorithms independently of hardware or implementation details.
 
 ## O(1) — Constant Time
 
@@ -76,11 +70,9 @@ def print_all(arr: list[str]) -> None:
 
 ## O(n log n) — Linearithmic Time
 
-Algorithms that **split the problem into smaller parts** and then **do linear work at each
-level** land here.
+Algorithms that **split the problem into smaller parts** and then **do linear work at each level** land here.
 
-Each split reduces the problem size by half (`log n` levels), and at every level the algorithm
-processes all `n` elements.
+Each split reduces the problem size by half (`log n` levels), and at every level the algorithm processes all `n` elements.
 
 - Slightly faster growth than quadratic time.
 - Common in efficient sorting and divide-and-conquer algorithms.
@@ -136,9 +128,6 @@ From best to worst, the common classes are:
 O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2^n) < O(n!)
 ```
 
-The gap between them is not academic. With `n = 1000`, an `O(n)` loop runs a thousand steps while
-an `O(n²)` loop runs a million — and an `O(2^n)` algorithm is effectively over.
+The gap between them is not academic. With `n = 1000`, an `O(n)` loop runs a thousand steps while an `O(n²)` loop runs a million — and an `O(2^n)` algorithm is effectively over.
 
-Big O ignores the constants because constants don't decide the future. They decide whether the
-first thousand users have a nice day. The growth class decides whether your service survives
-the ten-thousandth.
+Big O ignores the constants because constants don't decide the future. They decide whether the first thousand users have a nice day. The growth class decides whether your service survives the ten-thousandth.
