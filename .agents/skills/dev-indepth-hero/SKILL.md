@@ -14,8 +14,6 @@ description: Use only on explicit requests to plan, generate, regenerate or edit
 
 ## Find the visual idea
 
-Consult the repository’s [IMAGE-PROMPT.md](../../../IMAGE-PROMPT.md) for brand guidance. Use this skill for the requested scope and file checks.
-
 Read the whole post. Identify the main topic, the technical problem or design decision, the relevant tools, and one concrete result. Pick the detail that distinguishes this article from another post about the same technology.
 
 Privately complete this sentence in physical terms. “The reader should see ___ doing ___ while ___.” Use a visible action or relationship, such as two operations overlapping, one value surviving a change, or a boundary dividing a group. For a static concept, describe what the viewer should compare.
@@ -66,7 +64,7 @@ Use these examples to judge specificity. Choose fresh imagery for each post.
 
 ## Generate and check
 
-Write a short, concrete image brief for the chosen scene. Specify the main object, its position, the visible relationship, the exact orange detail, and any permitted text. Include the palette and visual style above. Send only the selected concept to the image generator. Keep unrelated examples and alternative layouts out of the generation request.
+Write a short, concrete image brief for the chosen scene. Specify the main object, its position, the visible relationship, the exact orange detail, and any permitted text. Include the palette and visual style above. Use the local agent’s configured image generator for the selected concept. If local generation is unavailable, return the brief and report the limitation. Do not switch to an external service without permission. Keep unrelated examples and alternative layouts out of the generation request.
 
 Inspect the result at 640 × 360 px when possible. Check that the main action reads immediately, the labels are correct, and the illustration agrees with the article. If the image feels crowded, remove a secondary element before shrinking anything. If it looks generic, change the central relationship. Correct visible errors before delivery.
 
